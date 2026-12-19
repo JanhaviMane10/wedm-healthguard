@@ -11,7 +11,7 @@ then benchmarked on **NASA's real C-MAPSS run-to-failure data** against publishe
 ![MLflow](https://img.shields.io/badge/MLflow-tracking-0194e2) ![Optuna](https://img.shields.io/badge/Optuna-tuning-6a4ce2)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ed)
 
-**Live demo:** _add your Streamlit Cloud link here_ · **One-page summary:** [docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)
+**Live demo:** https://wedm-healthguard.streamlit.app/ · **One-page summary:** [docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)
 
 ---
 
