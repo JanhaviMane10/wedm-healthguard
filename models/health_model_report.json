@@ -1,0 +1,89 @@
+{
+  "rul_cv": [
+    {
+      "component": "power_feed_contact",
+      "rows": 29897,
+      "MAE_h": 6.982843463754474,
+      "RMSE_h": 9.718825305188508,
+      "R2": 0.8334097811836304,
+      "MAE_near_failure_h": 5.512531829598869,
+      "baseline_fixed_interval_MAE_h": 21.369353781315848,
+      "baseline_MAE_near_failure_h": 23.482424044429923
+    },
+    {
+      "component": "filter",
+      "rows": 29346,
+      "MAE_h": 28.35257349728128,
+      "RMSE_h": 40.75684042508902,
+      "R2": 0.8447273593216182,
+      "MAE_near_failure_h": 16.67500220451071,
+      "baseline_fixed_interval_MAE_h": 175.29024568936143,
+      "baseline_MAE_near_failure_h": 187.93439720936294
+    },
+    {
+      "component": "di_resin",
+      "rows": 28736,
+      "MAE_h": 33.93448972287226,
+      "RMSE_h": 48.06736137375351,
+      "R2": 0.8842516011264452,
+      "MAE_near_failure_h": 15.765073512174203,
+      "baseline_fixed_interval_MAE_h": 144.15961685690422,
+      "baseline_MAE_near_failure_h": 154.77663976452715
+    },
+    {
+      "component": "wire_guide",
+      "rows": 24507,
+      "MAE_h": 106.00605779495494,
+      "RMSE_h": 161.58304524914047,
+      "R2": 0.9245468368616198,
+      "MAE_near_failure_h": 29.613310435006948,
+      "baseline_fixed_interval_MAE_h": 353.42489533602645,
+      "baseline_MAE_near_failure_h": 356.4872378290925
+    }
+  ],
+  "break_cv": {
+    "rows": 30024,
+    "base_rate": 0.37666533439914734,
+    "ROC_AUC": 0.756951155701094,
+    "PR_AUC": 0.6680633239402499,
+    "Brier": 0.1888692498558368
+  },
+  "backtest": [
+    {
+      "component": "power_feed_contact",
+      "failures": 2257,
+      "caught_in_time": 1803,
+      "catch_rate_pct": 79.88480283562251,
+      "median_life_left_at_alert_h": 7.03,
+      "est_saving_inr_fleet_2yr": 2564157,
+      "est_saving_inr_per_machine_year": 53420
+    },
+    {
+      "component": "filter",
+      "failures": 521,
+      "caught_in_time": 512,
+      "catch_rate_pct": 98.2725527831094,
+      "median_life_left_at_alert_h": 26.020000000000003,
+      "est_saving_inr_fleet_2yr": 1036731,
+      "est_saving_inr_per_machine_year": 21599
+    },
+    {
+      "component": "di_resin",
+      "failures": 355,
+      "caught_in_time": 355,
+      "catch_rate_pct": 100.0,
+      "median_life_left_at_alert_h": 26.44,
+      "est_saving_inr_fleet_2yr": 847299,
+      "est_saving_inr_per_machine_year": 17652
+    },
+    {
+      "component": "wire_guide",
+      "failures": 75,
+      "caught_in_time": 75,
+      "catch_rate_pct": 100.0,
+      "median_life_left_at_alert_h": 104.12,
+      "est_saving_inr_fleet_2yr": 379140,
+      "est_saving_inr_per_machine_year": 7899
+    }
+  ]
+}

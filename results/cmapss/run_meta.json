@@ -1,0 +1,21 @@
+{
+  "profile": "smoke",
+  "device": "cpu",
+  "epochs": 4,
+  "batch": 256,
+  "lr": 0.002,
+  "patience": 3,
+  "seeds": 1,
+  "models": [
+    "lgbm",
+    "lstm",
+    "tcn",
+    "transformer"
+  ],
+  "subsets": [
+    "FD001",
+    "FD002",
+    "FD003",
+    "FD004"
+  ]
+}

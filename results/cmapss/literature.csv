@@ -1,0 +1,5 @@
+method,FD001,FD002,FD003,FD004,source
+Bi-LSTM,17.6,29.67,17.62,31.84,arXiv:2511.19124 (Table I)
+CNN-LSTM,14.4,27.23,14.32,26.69,arXiv:2007.09868 (Table III)
+LSTM,13.07,21.04,13.29,21.33,"Transformer-based fusion models, IEEE Access (2023)"
+TCN/attention SOTA (survey),11.02,13.25,11.06,18.26,ACM survey doi:10.1145/3838323.3838355
