@@ -1,0 +1,29 @@
+# raw NASA data (downloaded + checksum-verified by scripts/05_cmapss_benchmark.py)
+data/cmapss/*.txt
+# experiment tracking (local)
+mlflow.db
+mlruns/
+mlartifacts/
+# model checkpoints (large; results/ keeps the predictions the app needs)
+*.pt
+*.ckpt
+models/oof_*.csv.gz
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+# os / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# secrets
+.streamlit/secrets.toml
+.env
+
+# Slurm job logs (keep folder, ignore logs)
+logs/*
+!logs/.gitkeep

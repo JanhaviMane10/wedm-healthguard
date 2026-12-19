@@ -1,0 +1,13 @@
+# Runtime for the dashboard and the classical-ML pipeline (Streamlit Cloud + Docker install this).
+# Versions are PINNED: the saved models in models/ are pickled and only load with these exact versions.
+# Python 3.13.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+lightgbm==4.7.0
+shap==0.54.1
+matplotlib==3.11.2
+joblib==1.6.0
+streamlit==1.68.0
+altair==6.4.0
+anthropic==2.21.0      # optional: LLM handover notes (used only if ANTHROPIC_API_KEY is set)
