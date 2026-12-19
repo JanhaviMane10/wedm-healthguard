@@ -47,18 +47,18 @@ D2 cut-quality model (16 real experiments, leave-one-out): Ra R² 0.99, MRR R² 
 <!-- CMAPSS_RESULTS_START -->
 | Model | FD001 | FD002 | FD003 | FD004 |
 |---|---|---|---|---|
-| LightGBM | **12.12** | **14.16** | **13.60** | **15.64** |
-| LSTM | 17.10 | 16.71 | 19.87 | 19.06 |
-| TCN | 17.46 | 17.14 | 20.05 | 19.12 |
-| Transformer | 16.03 | 17.60 | 20.21 | 19.88 |
-| Deep ensemble | 16.30 | 16.79 | 19.83 | 19.12 |
-| Blend (all) | 14.47 | 15.50 | 17.35 | 17.68 |
+| LightGBM | **12.31 ± 0.16** | 14.16 ± 0.09 | **13.35 ± 0.16** | **15.40 ± 0.15** |
+| LSTM | 13.97 ± 0.44 | 14.57 ± 0.26 | 13.99 ± 0.28 | 16.20 ± 0.40 |
+| TCN | 13.84 ± 0.73 | 14.64 ± 0.63 | 14.60 ± 0.63 | 17.12 ± 0.51 |
+| Transformer | 15.36 ± 0.33 | 17.18 ± 0.38 | 18.86 ± 1.15 | 19.08 ± 1.03 |
+| Deep ensemble | 13.01 | 13.99 | 13.97 | 16.15 |
+| Blend (all) | 12.37 | **13.69** | 13.49 | 15.60 |
 | *Published: Bi-LSTM* | *17.60* | *29.67* | *17.62* | *31.84* |
 | *Published: CNN-LSTM* | *14.40* | *27.23* | *14.32* | *26.69* |
 | *Published: LSTM* | *13.07* | *21.04* | *13.29* | *21.33* |
 | *Published: TCN/attention SOTA (survey)* | *11.02* | *13.25* | *11.06* | *18.26* |
 
-Run: `smoke` profile on `cpu`, 1 seed(s). **Smoke-test numbers. Run the GPU benchmark for final results.** 90% conformal interval coverage on test: FD001 91%, FD002 93%, FD003 94%, FD004 88%.
+Run: `full` profile on `cuda`, 5 seed(s). 90% conformal interval coverage on test: FD001 93%, FD002 91%, FD003 93%, FD004 89%.
 <!-- CMAPSS_RESULTS_END -->
 
 ![Benchmark](reports/figures/09_cmapss_rmse_comparison.png)

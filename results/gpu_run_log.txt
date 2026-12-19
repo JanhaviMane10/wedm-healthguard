@@ -1,0 +1,168 @@
+=== WEDM-HealthGuard GPU run  Fri Dec 18 19:23:38 MST 2026  TRIALS=20 SEEDS=5 ===
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+torch 2.14.1+cu126 | CUDA available: True
+
+>>> [1/4] Optuna hyper-parameter search
+[FD001] lstm         best val RMSE 12.60  {'lr': 0.0005208208165443798, 'weight_decay': 0.0014510072067580987, 'noise_std': 0.12851718260154782, 'batch': 128, 'dropout': 0.38818458376811393, 'hidden': 96, 'layers': 2}
+[FD001] tcn          best val RMSE 12.76  {'lr': 0.002703540792183559, 'weight_decay': 0.00018652904676857767, 'noise_std': 0.13859304814163959, 'batch': 128, 'dropout': 0.06338962451403853, 'channels': 48, 'levels': 4, 'kernel': 5}
+[FD001] transformer  best val RMSE 14.83  {'lr': 0.00016283591083632567, 'weight_decay': 0.03545137393575342, 'noise_std': 0.07827724826251074, 'batch': 512, 'dropout': 0.20965261627579201, 'd_model': 96, 'heads': 4, 'layers': 4}
+[FD002] lstm         best val RMSE 16.20  {'lr': 0.0002923653641656045, 'weight_decay': 0.0009586155312153562, 'noise_std': 0.08552951556268194, 'batch': 256, 'dropout': 0.12310686463319215, 'hidden': 64, 'layers': 1}
+[FD002] tcn          best val RMSE 16.30  {'lr': 0.0028624014381091437, 'weight_decay': 0.00018050638520475208, 'noise_std': 0.05175377225884256, 'batch': 512, 'dropout': 0.06284001677554996, 'channels': 48, 'levels': 4, 'kernel': 3}
+[FD002] transformer  best val RMSE 18.88  {'lr': 0.0007616344241862932, 'weight_decay': 0.028104856110011733, 'noise_std': 0.07232031919635439, 'batch': 512, 'dropout': 0.29077060646497277, 'd_model': 64, 'heads': 4, 'layers': 4}
+[FD003] lstm         best val RMSE 12.36  {'lr': 0.0005033850005885082, 'weight_decay': 0.0006765205564450893, 'noise_std': 0.14096557533674575, 'batch': 128, 'dropout': 0.13205723047613474, 'hidden': 128, 'layers': 3}
+[FD003] tcn          best val RMSE 12.45  {'lr': 0.002703540792183559, 'weight_decay': 0.00013909006504901145, 'noise_std': 0.13859304814163959, 'batch': 128, 'dropout': 0.06338962451403853, 'channels': 48, 'levels': 4, 'kernel': 5}
+[FD003] transformer  best val RMSE 15.10  {'lr': 0.001714713094768094, 'weight_decay': 0.0006668116045622861, 'noise_std': 0.04759051579886638, 'batch': 256, 'dropout': 0.11944499467240655, 'd_model': 96, 'heads': 2, 'layers': 4}
+[FD004] lstm         best val RMSE 15.23  {'lr': 0.0008019358005221843, 'weight_decay': 0.004624729673003227, 'noise_std': 0.1415622117771936, 'batch': 128, 'dropout': 0.29417091857454275, 'hidden': 96, 'layers': 1}
+[FD004] tcn          best val RMSE 16.55  {'lr': 0.0012448303218924892, 'weight_decay': 0.0022019159258905665, 'noise_std': 0.14088691097379527, 'batch': 128, 'dropout': 0.056243730111871414, 'channels': 48, 'levels': 3, 'kernel': 5}
+[FD004] transformer  best val RMSE 18.04  {'lr': 0.0028836862312182276, 'weight_decay': 0.0001885453748423387, 'noise_std': 0.0313315134142252, 'batch': 256, 'dropout': 0.2132087704997072, 'd_model': 32, 'heads': 2, 'layers': 1}
+
+>>> [2/4] C-MAPSS benchmark (tuned models, 5 seeds)
+2026/12/18 20:16:30 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/18 20:16:30 INFO mlflow.store.db.utils: Updating database tables
+2026/12/18 20:16:36 INFO mlflow.tracking.fluent: Experiment with name 'cmapss-rul-benchmark' does not exist. Creating a new experiment.
+Using Optuna-tuned hyper-parameters from /home/jsmane/wedm-healthguard/results/cmapss/best_params.json
+Device: cuda  | profile: full  | {'epochs': 80, 'batch': 256, 'lr': 0.001, 'patience': 12, 'seeds': 5}
+
+[FD001] windows fit/val/cal = 12311/2584/2836  test engines = 100
+  lgbm         seed 0: test RMSE  12.12  score     212.1  (1s, 230 ep)
+  lgbm         seed 1: test RMSE  12.38  score     220.8  (1s, 182 ep)
+  lgbm         seed 2: test RMSE  12.43  score     228.0  (0s, 141 ep)
+  lgbm         seed 3: test RMSE  12.16  score     213.4  (1s, 185 ep)
+  lgbm         seed 4: test RMSE  12.47  score     221.5  (1s, 192 ep)
+  lstm         seed 0: test RMSE  13.32  score     301.7  (15s, 34 ep)
+  lstm         seed 1: test RMSE  14.29  score     321.5  (12s, 28 ep)
+  lstm         seed 2: test RMSE  14.32  score     383.8  (9s, 23 ep)
+  lstm         seed 3: test RMSE  14.19  score     287.1  (9s, 24 ep)
+  lstm         seed 4: test RMSE  13.71  score     236.0  (9s, 24 ep)
+  tcn          seed 0: test RMSE  13.98  score     271.3  (13s, 19 ep)
+  tcn          seed 1: test RMSE  14.85  score     456.2  (13s, 19 ep)
+  tcn          seed 2: test RMSE  14.08  score     376.7  (17s, 23 ep)
+  tcn          seed 3: test RMSE  12.94  score     252.2  (15s, 24 ep)
+  tcn          seed 4: test RMSE  13.36  score     245.3  (13s, 18 ep)
+  transformer  seed 0: test RMSE  15.74  score     560.3  (11s, 30 ep)
+  transformer  seed 1: test RMSE  15.49  score     531.5  (14s, 36 ep)
+  transformer  seed 2: test RMSE  15.11  score     435.6  (11s, 29 ep)
+  transformer  seed 3: test RMSE  14.93  score     415.9  (14s, 37 ep)
+  transformer  seed 4: test RMSE  15.51  score     437.7  (12s, 32 ep)
+  deep_ensemble        : test RMSE  13.01  score     256.3  | 90% interval coverage 0.93, mean width 42.6
+  blend_all           : test RMSE  12.37  score     223.1  | 90% interval coverage 0.94, mean width 40.6
+
+[FD002] windows fit/val/cal = 31800/7070/7349  test engines = 259
+  lgbm         seed 0: test RMSE  14.16  score     952.9  (1s, 197 ep)
+  lgbm         seed 1: test RMSE  14.05  score     877.4  (1s, 163 ep)
+  lgbm         seed 2: test RMSE  14.28  score     936.2  (1s, 155 ep)
+  lgbm         seed 3: test RMSE  14.23  score     912.5  (1s, 163 ep)
+  lgbm         seed 4: test RMSE  14.09  score     881.6  (1s, 171 ep)
+  lstm         seed 0: test RMSE  14.39  score     975.2  (18s, 34 ep)
+  lstm         seed 1: test RMSE  14.61  score    1089.6  (18s, 34 ep)
+  lstm         seed 2: test RMSE  14.32  score     949.7  (17s, 33 ep)
+  lstm         seed 3: test RMSE  14.98  score    1133.2  (19s, 36 ep)
+  lstm         seed 4: test RMSE  14.54  score    1089.9  (17s, 33 ep)
+  tcn          seed 0: test RMSE  15.75  score    1893.0  (16s, 25 ep)
+  tcn          seed 1: test RMSE  14.25  score    1077.9  (12s, 20 ep)
+  tcn          seed 2: test RMSE  14.28  score    1083.7  (12s, 20 ep)
+  tcn          seed 3: test RMSE  14.48  score    1299.1  (15s, 24 ep)
+  tcn          seed 4: test RMSE  14.44  score    1220.4  (14s, 23 ep)
+  transformer  seed 0: test RMSE  16.61  score    1399.4  (21s, 22 ep)
+  transformer  seed 1: test RMSE  17.30  score    1282.5  (20s, 21 ep)
+  transformer  seed 2: test RMSE  17.50  score    2178.2  (20s, 21 ep)
+  transformer  seed 3: test RMSE  17.50  score    1476.8  (20s, 21 ep)
+  transformer  seed 4: test RMSE  16.98  score    1468.5  (20s, 21 ep)
+  deep_ensemble        : test RMSE  13.99  score     906.1  | 90% interval coverage 0.91, mean width 44.0
+  blend_all           : test RMSE  13.69  score     847.8  | 90% interval coverage 0.90, mean width 42.6
+
+[FD003] windows fit/val/cal = 15095/3802/2923  test engines = 100
+  lgbm         seed 0: test RMSE  13.60  score     326.7  (1s, 273 ep)
+  lgbm         seed 1: test RMSE  13.34  score     314.6  (1s, 291 ep)
+  lgbm         seed 2: test RMSE  13.28  score     307.8  (1s, 237 ep)
+  lgbm         seed 3: test RMSE  13.35  score     315.6  (1s, 274 ep)
+  lgbm         seed 4: test RMSE  13.16  score     304.4  (1s, 251 ep)
+  lstm         seed 0: test RMSE  14.17  score     391.1  (19s, 34 ep)
+  lstm         seed 1: test RMSE  13.86  score     322.1  (20s, 38 ep)
+  lstm         seed 2: test RMSE  13.99  score     373.1  (26s, 49 ep)
+  lstm         seed 3: test RMSE  13.60  score     340.7  (21s, 38 ep)
+  lstm         seed 4: test RMSE  14.31  score     343.4  (21s, 40 ep)
+  tcn          seed 0: test RMSE  14.16  score     444.4  (18s, 23 ep)
+  tcn          seed 1: test RMSE  14.05  score     549.3  (17s, 22 ep)
+  tcn          seed 2: test RMSE  15.10  score     530.0  (21s, 27 ep)
+  tcn          seed 3: test RMSE  14.25  score     556.0  (18s, 23 ep)
+  tcn          seed 4: test RMSE  15.44  score     578.2  (25s, 33 ep)
+  transformer  seed 0: test RMSE  18.60  score     970.0  (13s, 17 ep)
+  transformer  seed 1: test RMSE  17.58  score     625.7  (15s, 19 ep)
+  transformer  seed 2: test RMSE  19.31  score    1291.3  (14s, 18 ep)
+  transformer  seed 3: test RMSE  20.59  score    2129.9  (25s, 32 ep)
+  transformer  seed 4: test RMSE  18.20  score    1029.9  (15s, 19 ep)
+  deep_ensemble        : test RMSE  13.97  score     396.5  | 90% interval coverage 0.93, mean width 50.5
+  blend_all           : test RMSE  13.49  score     342.2  | 90% interval coverage 0.94, mean width 48.0
+
+[FD004] windows fit/val/cal = 37476/8584/7968  test engines = 248
+  lgbm         seed 0: test RMSE  15.64  score    1247.4  (1s, 237 ep)
+  lgbm         seed 1: test RMSE  15.46  score    1213.6  (1s, 194 ep)
+  lgbm         seed 2: test RMSE  15.30  score    1130.3  (2s, 254 ep)
+  lgbm         seed 3: test RMSE  15.32  score    1084.4  (2s, 346 ep)
+  lgbm         seed 4: test RMSE  15.27  score    1119.4  (2s, 378 ep)
+  lstm         seed 0: test RMSE  15.66  score    1282.2  (25s, 25 ep)
+  lstm         seed 1: test RMSE  16.66  score    1677.8  (28s, 28 ep)
+  lstm         seed 2: test RMSE  16.32  score    1491.9  (30s, 30 ep)
+  lstm         seed 3: test RMSE  15.92  score    1357.9  (27s, 27 ep)
+  lstm         seed 4: test RMSE  16.43  score    1527.1  (33s, 32 ep)
+  tcn          seed 0: test RMSE  16.67  score    1870.5  (34s, 21 ep)
+  tcn          seed 1: test RMSE  16.86  score    1648.1  (36s, 22 ep)
+  tcn          seed 2: test RMSE  17.95  score    2591.5  (37s, 23 ep)
+  tcn          seed 3: test RMSE  16.90  score    1831.0  (36s, 22 ep)
+  tcn          seed 4: test RMSE  17.23  score    2129.5  (36s, 22 ep)
+  transformer  seed 0: test RMSE  18.06  score    3436.9  (20s, 24 ep)
+  transformer  seed 1: test RMSE  19.24  score    3726.1  (18s, 22 ep)
+  transformer  seed 2: test RMSE  19.94  score    5202.7  (17s, 20 ep)
+  transformer  seed 3: test RMSE  17.97  score    2392.7  (17s, 21 ep)
+  transformer  seed 4: test RMSE  20.20  score    3498.8  (13s, 16 ep)
+  deep_ensemble        : test RMSE  16.15  score    1643.1  | 90% interval coverage 0.89, mean width 50.0
+  blend_all           : test RMSE  15.60  score    1377.8  | 90% interval coverage 0.89, mean width 48.6
+
+Summary (mean ± std over seeds):
+ subset         model  rmse_mean  rmse_std  score_mean  score_std  runs  train_sec  pi90_coverage  pi90_mean_width
+ FD001     blend_all     12.366       NaN     223.074        NaN     1      0.000          0.940           40.649
+ FD001 deep_ensemble     13.010       NaN     256.266        NaN     1      0.000          0.930           42.560
+ FD001          lgbm     12.313     0.160     219.180      6.516     5      0.564            NaN              NaN
+ FD001          lstm     13.967     0.437     306.009     53.790     5     10.782            NaN              NaN
+ FD001           tcn     13.842     0.729     320.368     92.611     5     14.130            NaN              NaN
+ FD001   transformer     15.355     0.326     476.194     65.024     5     12.228            NaN              NaN
+ FD002     blend_all     13.685       NaN     847.787        NaN     1      0.000          0.903           42.608
+ FD002 deep_ensemble     13.990       NaN     906.056        NaN     1      0.000          0.911           44.050
+ FD002          lgbm     14.163     0.094     912.108     33.087     5      1.212            NaN              NaN
+ FD002          lstm     14.570     0.259    1047.523     80.165     5     17.690            NaN              NaN
+ FD002           tcn     14.640     0.628    1314.838    336.538     5     14.067            NaN              NaN
+ FD002   transformer     17.176     0.381    1561.074    353.622     5     20.063            NaN              NaN
+ FD003     blend_all     13.491       NaN     342.181        NaN     1      0.000          0.940           47.996
+ FD003 deep_ensemble     13.972       NaN     396.492        NaN     1      0.000          0.930           50.468
+ FD003          lgbm     13.346     0.161     313.833      8.618     5      0.793            NaN              NaN
+ FD003          lstm     13.986     0.276     354.090     27.633     5     21.412            NaN              NaN
+ FD003           tcn     14.601     0.628     531.585     51.656     5     19.660            NaN              NaN
+ FD003   transformer     18.855     1.154    1209.370    566.632     5     16.333            NaN              NaN
+ FD004     blend_all     15.597       NaN    1377.791        NaN     1      0.000          0.887           48.628
+ FD004 deep_ensemble     16.154       NaN    1643.051        NaN     1      0.000          0.891           50.041
+ FD004          lgbm     15.400     0.153    1159.011     68.490     5      1.593            NaN              NaN
+ FD004          lstm     16.196     0.403    1467.398    153.899     5     28.699            NaN              NaN
+ FD004           tcn     17.121     0.507    2014.141    365.659     5     36.009            NaN              NaN
+ FD004   transformer     19.080     1.035    3651.431   1008.205     5     17.110            NaN              NaN
+
+>>> [3/4] Deep multi-task models on the wire EDM fleet
+Wire EDM fleet: 29784 sequences of 12 shifts | machines train/val/test = 15/3/6 | device cuda
+  lstm         done in 26s
+  tcn          done in 61s
+  transformer  done in 50s
+
+Test MAE (cutting hours) on held-out machines:
+ model               lightgbm (per part)  lstm (multi-task)  tcn (multi-task)  transformer (multi-task)
+component                                                                                             
+di_resin                          32.96              36.09             36.17                     36.96
+filter                            29.80              29.24             29.13                     27.58
+power_feed_contact                 7.25               6.87              6.88                      6.92
+wire_guide                        90.86             120.29            113.38                    109.93
+
+>>> [4/4] Figures
+figures saved to reports/figures/
+README benchmark table updated
+
+=== finished Fri Dec 18 20:38:53 MST 2026 ===

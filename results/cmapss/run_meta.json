@@ -1,11 +1,11 @@
 {
-  "profile": "smoke",
-  "device": "cpu",
-  "epochs": 4,
+  "profile": "full",
+  "device": "cuda",
+  "epochs": 80,
   "batch": 256,
-  "lr": 0.002,
-  "patience": 3,
-  "seeds": 1,
+  "lr": 0.001,
+  "patience": 12,
+  "seeds": 5,
   "models": [
     "lgbm",
     "lstm",

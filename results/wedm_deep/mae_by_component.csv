@@ -1,5 +1,5 @@
 component,lightgbm (per part),lstm (multi-task),tcn (multi-task),transformer (multi-task)
-di_resin,32.96,41.31,42.92,42.82
-filter,29.8,33.83,34.84,34.23
-power_feed_contact,7.25,7.67,7.72,7.58
-wire_guide,90.86,145.2,150.11,147.64
+di_resin,32.96,36.09,36.17,36.96
+filter,29.8,29.24,29.13,27.58
+power_feed_contact,7.25,6.87,6.88,6.92
+wire_guide,90.86,120.29,113.38,109.93
