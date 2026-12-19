@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install (CPU PyTorch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-train.txt
+      - name: Rebuild classical pipeline
+        run: python run_pipeline.py
+      - name: Deep-learning smoke test (FD001, CPU)
+        run: python scripts/05_cmapss_benchmark.py --profile smoke --subsets FD001 --no-mlflow --out-dir /tmp/ci_results
+      - name: Unit tests
+        run: pytest -q

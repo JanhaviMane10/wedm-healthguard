@@ -1,0 +1,10 @@
+# Everything needed to retrain, run the deep-learning benchmark and the tests.
+# On a CUDA machine install PyTorch first from https://pytorch.org/get-started/locally/
+-r requirements.txt
+torch>=2.3
+optuna>=3.6
+mlflow>=2.14
+pytest>=8.0
+nbformat>=5.9
+nbclient>=0.10
+ipykernel>=6.29
